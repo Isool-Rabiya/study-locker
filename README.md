@@ -1,51 +1,80 @@
 # Study Locker
 
-Sign-up and sign-in with bcrypt-hashed passwords and a JWT in an HTTP-only cookie, and a list of study goals that only its owner can see.
+Study Locker is a secure study goal management application where users can create an account, sign in, and manage their personal study goals. Each user can view and manage only their own goals.
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+**Live App:** https://study-locker-9a54.onrender.com
 
-**Built for:** Workora Full Stack Development, Task 6 (User Authentication & JWT)
+**GitHub Repository:** https://github.com/Isool-Rabiya/study-locker
 
-![Screenshot of the app](screenshot.png)
+**Built for:** Workora Full Stack Development – Task 6 (User Authentication & JWT)
 
-## What it does
+## Features
 
-- Create an account and sign in; passwords are stored only as bcrypt hashes
-- A signed JWT in an HTTP-only, SameSite cookie that ends after one hour
-- Protected routes: requireAuth checks the token before they run
-- Each person sees and changes only their own goals
-- Sign-in pauses after five wrong passwords; sign out, or delete your account
-- A Postman collection in postman/ that tests the whole flow
+- User registration and login.
+- Password encryption using bcrypt hashing.
+- JWT-based authentication using HTTP-only cookies.
+- Protected API routes using authentication middleware.
+- Add, view, and remove personal study goals.
+- Users can access and manage only their own goals.
+- Secure logout functionality.
+- Account deletion functionality.
 
-## Start it on your computer
+## Technologies Used
+
+- Node.js
+- Express.js
+- JavaScript
+- HTML
+- CSS
+- bcrypt
+- JSON Web Token (JWT)
+- HTTP-only Cookies
+
+## How to Run Locally
 
 1. Install Node.js 22 or newer.
-2. In this folder, run `npm install`.
-3. Copy .env.example to .env and put a long random secret in it (the guide, Step 2).
-4. Run `npm run dev` and open http://localhost:3000.
-5. To delete every account and goal, stop the server and run `npm run reset`.
+2. Clone this repository.
+3. Open the project folder in VS Code.
+4. Run `npm install`.
+5. Create a `.env` file and add a secure JWT secret:
 
-## API
+   `JWT_SECRET=your_long_random_secret`
 
-| Method | Address | What it does |
+6. Run the application:
+
+   `npm run dev`
+
+7. Open http://localhost:3000 in your browser.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | /api/auth/register | Creates an account from `{ name, email, password }` and signs in. 201, 400 or 409 |
-| POST | /api/auth/login | Signs in with `{ email, password }`. 200, 400, 401 or 429 |
-| POST | /api/auth/logout | Signs out: clears the cookie. 204 |
-| GET | /api/auth/me | Who is signed in, and when the sign-in ends. 200 or 401 |
-| DELETE | /api/auth/me | Deletes the account and its goals. 204 or 401 |
-| GET | /api/goals | Your goals, newest first. 200 or 401 |
-| POST | /api/goals | Adds `{ text }`. 201, 400 or 401 |
-| PATCH | /api/goals/:id | Ticks or unticks a goal: `{ done }`. 200, 400, 401 or 404 |
-| DELETE | /api/goals/:id | Removes one of your goals. 204, 401 or 404 |
+| POST | /api/auth/register | Create a new account |
+| POST | /api/auth/login | User login |
+| POST | /api/auth/logout | User logout |
+| GET | /api/auth/me | Get current user |
+| DELETE | /api/auth/me | Delete account |
+| GET | /api/goals | View study goals |
+| POST | /api/goals | Add a new goal |
+| PATCH | /api/goals/:id | Update goal status |
+| DELETE | /api/goals/:id | Delete a goal |
 
-Every error comes back as JSON: `{ "error": "what went wrong" }`.
+## Testing
 
-## How I checked it
+The application was tested successfully.
 
-- `npm run check` runs check-api.mjs against the running server (add a URL to test the live app).
-- WRITE ONE OR TWO LINES ON WHAT ELSE YOU TESTED BY HAND.
+- Created a new user account.
+- Tested login and logout functionality.
+- Added new study goals.
+- Verified that goals were displayed correctly.
+- Tested goal removal.
+- Logged in again and verified that saved goals were still available.
+- Tested the deployed application successfully on Render.
 
-## What this project taught me
+## What I Learned
 
-WRITE TWO OR THREE SENTENCES IN YOUR OWN WORDS: WHAT WAS NEW, WHAT WAS HARD, WHAT YOU WOULD DO NEXT.
+Through this project, I learned how to implement user authentication using Node.js, Express.js, bcrypt, and JWT. I also learned how to protect API routes, manage user sessions using HTTP-only cookies, and ensure that each user can access only their own data.
+
+I gained practical experience in testing APIs, managing projects with GitHub, and deploying a web application using Render.
+
